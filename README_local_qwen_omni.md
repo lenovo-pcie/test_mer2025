@@ -25,7 +25,7 @@ pip install numpy
 ## 模型准备
 
 1. 下载Qwen3-Omni-30B-A3B-Instruct模型
-2. 将模型放置在 `../model/Qwen3-Omni-30B-A3B-Instruct` 目录下
+2. 将模型放置在 `/dfs/share-read-write/zhanggj16/model/Qwen3-Omni-30B-A3B-Instruct` 目录下
 3. 确保模型文件包含safetensors格式的权重
 
 ## 使用方法
@@ -65,7 +65,7 @@ EmotionAnalyzerLocalQwenOmni(model_path=None)
 ```
 
 参数:
-- `model_path` (str, 可选): 本地模型路径，默认为 `../model/Qwen3-Omni-30B-A3B-Instruct`
+- `model_path` (str, 可选): 本地模型路径，默认为 `/dfs/share-read-write/zhanggj16/model/Qwen3-Omni-30B-A3B-Instruct`
 
 #### 方法
 

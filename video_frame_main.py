@@ -365,7 +365,7 @@ class VideoEmotionAnalysisController:
                 # 本地Qwen-Omni模型不需要API密钥，但可以指定模型路径
                 analyzer_class = getattr(module, 'EmotionAnalyzerLocalQwenOmni')
                 # 使用默认模型路径，也可以在这里指定自定义路径
-                model_path = "../model/Qwen3-Omni-30B-A3B-Instruct"
+                model_path = "/dfs/share-read-write/zhanggj16/models/Qwen3-Omni-30B-A3B-Instruct"
                 analyzer = analyzer_class(model_path=model_path)
             else:
                 raise ValueError(f"未知的模型选择: {model_choice}")

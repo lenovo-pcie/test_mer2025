@@ -26,12 +26,11 @@ class EmotionAnalyzerLocalQwenOmni(EmotionAnalyzerBase):
         初始化本地Qwen Omni模型
         
         参数:
-            model_path (str): 本地模型路径，默认为 ../model/Qwen3-Omni-30B-A3B-Instruct
+            model_path (str): 本地模型路径，默认为 /dfs/share-read-write/zhanggj16/model/Qwen3-Omni-30B-A3B-Instruct
         """
         if model_path is None:
             # 默认模型路径
-            model_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
-                                     "model", "Qwen3-Omni-30B-A3B-Instruct")
+            model_path = "/dfs/share-read-write/zhanggj16/models/Qwen3-Omni-30B-A3B-Instruct"
         
         self.model_path = model_path
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
