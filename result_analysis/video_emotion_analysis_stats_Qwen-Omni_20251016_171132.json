@@ -1,0 +1,9 @@
+{
+  "model_name": "Qwen-Omni",
+  "timestamp": "20251016_171132",
+  "total_samples": 4985,
+  "correct_predictions": 2062,
+  "incorrect_predictions": 2923,
+  "accuracy": 41.3640922768305,
+  "error_count": 2923
+}
