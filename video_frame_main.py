@@ -24,7 +24,8 @@ class VideoEmotionAnalysisController:
             '1': ('Zhipu', 'emotion_analyzer_zhipu'),
             '2': ('Qwen', 'emotion_analyzer_qwen'),
             '3': ('Lenovo-Qwen32b', 'emotion_analyzer_lenovo_qwen32b'),
-            '4': ('Qwen-Omni', 'emotion_analyzer_qwen_omni')
+            '4': ('Qwen-Omni', 'emotion_analyzer_qwen_omni'),
+            '5': ('Local-Qwen-Omni', 'emotion_analyzer_local_qwen_omni')
         }
         
         self.emotion_mapping = {
@@ -209,14 +210,19 @@ class VideoEmotionAnalysisController:
         print("=" * 50)
         
         while True:
-            choice = input("请选择要使用的模型 (1-4): ").strip()
+            choice = input("请选择要使用的模型 (1-5): ").strip()
             if choice in self.models:
                 return choice
             else:
-                print("❌ 无效选择，请输入1-4之间的数字")
+                print("❌ 无效选择，请输入1-5之间的数字")
     
     def get_api_key(self, model_name):
         """获取API密钥"""
+        # 本地模型不需要API密钥
+        if model_name == "Local-Qwen-Omni":
+            print(f"✅ 本地模型 {model_name} 不需要API密钥")
+            return "local_model"
+            
         # 尝试从配置文件读取API密钥
         try:
             if model_name == "Zhipu":
@@ -345,16 +351,25 @@ class VideoEmotionAnalysisController:
             # 根据模型选择正确的类名
             if model_choice == '1':
                 analyzer_class = getattr(module, 'EmotionAnalyzerZhipu')
+                analyzer = analyzer_class(api_key)
             elif model_choice == '2':
                 analyzer_class = getattr(module, 'EmotionAnalyzerQwen')
+                analyzer = analyzer_class(api_key)
             elif model_choice == '3':
                 analyzer_class = getattr(module, 'EmotionAnalyzerLenovoQwen32b')
+                analyzer = analyzer_class(api_key)
             elif model_choice == '4':
                 analyzer_class = getattr(module, 'EmotionAnalyzerQwenOmni')
+                analyzer = analyzer_class(api_key)
+            elif model_choice == '5':
+                # 本地Qwen-Omni模型不需要API密钥，但可以指定模型路径
+                analyzer_class = getattr(module, 'EmotionAnalyzerLocalQwenOmni')
+                # 使用默认模型路径，也可以在这里指定自定义路径
+                model_path = "../model/Qwen3-Omni-30B-A3B-Instruct"
+                analyzer = analyzer_class(model_path=model_path)
             else:
                 raise ValueError(f"未知的模型选择: {model_choice}")
             
-            analyzer = analyzer_class(api_key)
             print(f"✅ 成功初始化 {model_name} 模型")
         except Exception as e:
             print(f"❌ 模型初始化失败: {e}")
@@ -623,8 +638,8 @@ def main():
     parser.add_argument(
         '-m', '--model', 
         type=int, 
-        choices=[1, 2, 3, 4],
-        help='选择模型: 1=Zhipu, 2=Qwen, 3=Lenovo-Qwen32b, 4=Qwen3-omni'
+        choices=[1, 2, 3, 4, 5],
+        help='选择模型: 1=Zhipu, 2=Qwen, 3=Lenovo-Qwen32b, 4=Qwen3-omni, 5=Local-Qwen-Omni'
     )
     
     parser.add_argument(
